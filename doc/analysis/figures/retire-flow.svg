@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1007" viewBox="0 0 1080 1007" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">空页如何暂留、复用或交还</title>
+<desc id="desc">普通队列的唯一页可暂留，复用会取消倒计时。非强制扫描到期、强制扫描及全堆遍历都能收回空页。</desc>
+<rect x="1" y="1" width="1078" height="1005" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#096554" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">空页如何暂留、复用或交还</text>
+<text x="1040" y="49.3" fill="#096554" font-size="18" font-weight="700" text-anchor="end">02   /   RETIRE</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(272 152)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">本地或延迟释放使 used 归零</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">调用 _mi_page_retire</text>
+</g>
+<polyline points="272,195 272,241" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 250 L278 238 L266 238 Z" fill="#546e85"/>
+<g transform="translate(272 294)">
+<path d="M-218 0 l29 -43 H189 L218 0 l-29 43 H-189 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">是普通队列中唯一的页？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">非 full、非 huge，且首尾均为本页</text>
+</g>
+<polyline points="490,294 580,294" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M589 294 L577 288 L577 300 Z" fill="#546e85"/>
+<rect x="522.5" y="281.0" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="539.5" y="299.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(808 294)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#fdf0ec" stroke="#c7674c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#9a4227" font-size="21" font-weight="700" text-anchor="middle">立即交还空页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_page_free 摘页并清空 xheap</text>
+</g>
+<polyline points="272,337 272,383" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 392 L278 380 L266 380 Z" fill="#546e85"/>
+<rect x="255.0" y="351.5" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="272.0" y="370.4" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(272 436)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">保留在原队列并登记扫描范围</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">按实际块大小设置 retire_expire</text>
+</g>
+<g transform="translate(808 436)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">倒计时初值 · 默认 x64</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">块大小 ≤ 16 KiB 为 16 轮，否则为 4 轮</text>
+</g>
+<polyline points="272,479 272,525" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 534 L278 522 L266 522 Z" fill="#546e85"/>
+<g transform="translate(272 578)">
+<path d="M-218 0 l29 -43 H189 L218 0 l-29 43 H-189 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">此页已被重新使用？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">扫描队首时检查 used 是否大于 0</text>
+</g>
+<polyline points="490,578 580,578" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M589 578 L577 572 L577 584 Z" fill="#546e85"/>
+<rect x="522.5" y="565.0" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="539.5" y="584.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(808 578)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">继续使用，取消倒计时</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">直达快路径可等下次扫描再清零</text>
+</g>
+<polyline points="272,621 272,667" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 676 L278 664 L266 664 Z" fill="#546e85"/>
+<rect x="255.0" y="635.5" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="272.0" y="654.5" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(272 720)">
+<path d="M-218 0 l29 -43 H189 L218 0 l-29 43 H-189 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">减 1 后到期，或本轮强制扫描？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_heap_collect_retired</text>
+</g>
+<polyline points="490,720 580,720" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M589 720 L577 714 L577 726 Z" fill="#546e85"/>
+<rect x="522.5" y="707.0" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="539.5" y="726.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(808 720)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#fdf0ec" stroke="#c7674c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#9a4227" font-size="21" font-weight="700" text-anchor="middle">交还空页并合并空闲 span</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">若整个段都空了，则释放该段</text>
+</g>
+<polyline points="272,763 272,808" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 817 L278 805 L266 805 Z" fill="#546e85"/>
+<rect x="255.0" y="777.0" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="272.0" y="796.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(272 861)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">继续暂留，等待下次扫描</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">普通找页失败时可推动其他规格的倒计时</text>
+</g>
+<polyline points="54,861 25,861 25,578 44,578" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M53 578 L41 572 L41 584 Z" fill="#546e85"/>
+<g transform="translate(808 861)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">若本次还要遍历整个 heap</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">即使 force 为假，仍为空的页也会交还</text>
+</g>
+<polyline points="490,861 580,861" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M589 861 L577 855 L577 867 Z" fill="#546e85"/>
+<rect x="497.5" y="826" width="85" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="540" y="845.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">全堆收集</text>
+<polyline points="808,818 808,773" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M808 764 L802 776 L814 776 Z" fill="#546e85"/>
+<text x="540" y="964.6" fill="#496079" font-size="19" font-weight="400" text-anchor="middle">倒计时按有效扫描次数计算。等待一段时间或持续命中分配快路径都不会自动减 1。</text>
+</svg>

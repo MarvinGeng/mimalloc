@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1120" viewBox="0 0 1080 1120" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">线程退出后，谁来接管仍有活块的页</title>
+<desc id="desc">非主线程依次停止 heap 通知、区分空页和活页，按段发布。接管线程逐页恢复所有权并处理积累的远程释放。</desc>
+<rect x="1" y="1" width="1078" height="1118" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#664396" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">线程退出后，谁来接管仍有活块的页</text>
+<text x="1040" y="49.3" fill="#664396" font-size="18" font-weight="700" text-anchor="end">03   /   ABANDON</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(272 150)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">非主线程退出，合并附加 heap</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">对 backing heap 执行 MI_ABANDON</text>
+</g>
+<polyline points="272,193 272,234" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 243 L278 231 L266 231 Z" fill="#546e85"/>
+<g transform="translate(272 287)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">所有页先切换到 NEVER</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">等远程写入完成，再排空 heap 延迟链</text>
+</g>
+<polyline points="272,330 272,371" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 380 L278 368 L266 368 Z" fill="#546e85"/>
+<g transform="translate(272 424)">
+<path d="M-218 0 l29 -43 H189 L218 0 l-29 43 H-189 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">逐页收链后 used 为 0？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">先清理暂留空页，再遍历余下的页</text>
+</g>
+<polyline points="490,424 580,424" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M589 424 L577 418 L577 430 Z" fill="#546e85"/>
+<rect x="522.5" y="411.0" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="539.5" y="429.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(808 424)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">交还空页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">segment 的 used 减 1</text>
+</g>
+<polyline points="272,467 272,508" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 517 L278 505 L266 505 Z" fill="#546e85"/>
+<rect x="255.0" y="479.0" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="272.0" y="497.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(272 561)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">摘下仍有活块的页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">清空 xheap，segment 的 abandoned 加 1</text>
+</g>
+<polyline points="490,561 580,561" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M589 561 L577 555 L577 567 Z" fill="#546e85"/>
+<polyline points="808,467 808,508" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M808 517 L814 505 L802 505 Z" fill="#546e85"/>
+<g transform="translate(808 561)">
+<path d="M-218 0 l29 -43 H189 L218 0 l-29 43 H-189 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">剩余页全部废弃且段非空？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">segment.used = abandoned &gt; 0</text>
+</g>
+<polyline points="808,604 808,645" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M808 654 L814 642 L802 642 Z" fill="#546e85"/>
+<rect x="791.0" y="616.0" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="808.0" y="635.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(808 698)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">发布废弃段，thread_id 置 0</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">arena 段还需设置废弃位</text>
+</g>
+<g transform="translate(272 698)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">段已空则释放整段</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">还有归属原线程的页时，等待后续处理</text>
+</g>
+<polyline points="708,604 708,628 418,628 418,645" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M418 654 L424 642 L412 642 Z" fill="#546e85"/>
+<rect x="537.0" y="615" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="554" y="634.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<polyline points="808,741 808,782" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M808 791 L814 779 L802 779 Z" fill="#546e85"/>
+<g transform="translate(808 835)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">其他线程原子认领整个段</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">释放时按地址认领，或扫描 arena 位图</text>
+</g>
+<polyline points="590,835 500,835" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M491 835 L503 841 L503 829 Z" fill="#546e85"/>
+<g transform="translate(272 835)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">逐页恢复归属，再收链</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">先写新 xheap，再将 NEVER 改回 USE</text>
+</g>
+<polyline points="272,878 272,919" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M272 928 L278 916 L266 916 Z" fill="#546e85"/>
+<g transform="translate(272 972)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">仍有活块的页回到新 heap</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">按实际规格插入队首，可再次分配</text>
+</g>
+<polyline points="423,878 423,903 808,903 808,919" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M808 928 L814 916 L802 916 Z" fill="#546e85"/>
+<rect x="535.5" y="890" width="51" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="561" y="909.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">空页</text>
+<g transform="translate(808 972)">
+<rect x="-218" y="-43" width="436" height="86" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">清理空页并合并空闲范围</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">全段为空时释放整段</text>
+</g>
+<rect x="590" y="107" width="436" height="223" rx="13" fill="#f4f6fa" stroke="#dbe2eb" stroke-width="1.5"/>
+<text x="614" y="148.0" fill="#142e4c" font-size="20" font-weight="700" text-anchor="start">两个 used 计数的单位不同</text>
+<text x="614" y="191.7" fill="#204e8b" font-size="19" font-weight="700" text-anchor="start">page.used</text>
+<text x="614" y="220.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="start">页上仍计作使用中的块数</text>
+<text x="614" y="266.6" fill="#664396" font-size="19" font-weight="700" text-anchor="start">segment.used</text>
+<text x="614" y="295.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="start">段中仍占用空间的页数，含废弃页</text>
+<text x="540" y="1076.7" fill="#496079" font-size="19" font-weight="400" text-anchor="middle">未能接管时，远程释放仍可进入页级链。新线程接管后会再次收取这些块。</text>
+</svg>

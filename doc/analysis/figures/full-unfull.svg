@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="753" viewBox="0 0 1080 753" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">释放记账后，页会回到哪里</title>
+<desc id="desc">本地释放和 heap 延迟释放最终都在拥有页的线程结算。先判断是否清空，再判断是否移出 full。</desc>
+<rect x="1" y="1" width="1078" height="751" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#204e8b" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">释放记账后，页会回到哪里</text>
+<text x="1040" y="49.3" fill="#204e8b" font-size="18" font-weight="700" text-anchor="end">FULL PAGE   /   02</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(300 139)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">本地释放</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">必要时还原对齐前的块起点</text>
+</g>
+<polyline points="300,179 300,223" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 232 L306 220 L294 220 Z" fill="#546e85"/>
+<g transform="translate(300 273)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">块压入 local_free</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">mi_free_block_local 递减 used</text>
+</g>
+<polyline points="300,313 300,357" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 366 L306 354 L294 354 Z" fill="#546e85"/>
+<g transform="translate(300 407)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">used 降至 0？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">空页处理优先</text>
+</g>
+<polyline points="300,447 300,491" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 500 L306 488 L294 488 Z" fill="#546e85"/>
+<rect x="283.0" y="461" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="479.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(819 407)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#fdf0ec" stroke="#c7674c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#9a4227" font-size="21" font-weight="700" text-anchor="middle">调用 _mi_page_retire</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">仍在 full 队列则直接交还页</text>
+</g>
+<polyline points="529,407 590,407" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 407 L587 401 L587 413 Z" fill="#546e85"/>
+<rect x="548.0" y="394" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="412.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(300 541)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">需要检查且 in_full 为 1？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">check_full &amp;&amp; in_full</text>
+</g>
+<polyline points="300,581 300,625" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 634 L306 622 L294 622 Z" fill="#546e85"/>
+<rect x="283.0" y="595" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="614.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(819 541)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">保持原队列</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">等待后续收链复用</text>
+</g>
+<polyline points="529,541 590,541" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 541 L587 535 L587 547 Z" fill="#546e85"/>
+<rect x="548.0" y="528" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="547.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(300 675)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">从 full 链表摘下</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">按块大小定位原规格队列</text>
+</g>
+<g transform="translate(819 675)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">追加至原规格队尾</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">in_full 置 0，页数不变</text>
+</g>
+<polyline points="529,675 590,675" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 675 L587 669 L587 681 Z" fill="#546e85"/>
+<g transform="translate(819 139)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">所有者处理延迟块</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">先收取同页其他远程释放</text>
+</g>
+<polyline points="819,179 819,206 300,206 300,223" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 232 L306 220 L294 220 Z" fill="#546e85"/>
+</svg>

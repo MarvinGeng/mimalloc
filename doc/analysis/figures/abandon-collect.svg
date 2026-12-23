@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="887" viewBox="0 0 1080 887" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">heap 收集如何处理其他线程留下的段</title>
+<desc id="desc">主线程满足条件时先接管可枚举段。常规废弃段收集只释放空段，仍有在用页时会重新发布。</desc>
+<rect x="1" y="1" width="1078" height="885" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#664396" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">heap 收集如何处理其他线程留下的段</text>
+<text x="1040" y="49.3" fill="#664396" font-size="18" font-weight="700" text-anchor="end">ABANDON   /   05</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(300 139)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">进入 mi_heap_collect_ex</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">执行回调，计算 force_main</text>
+</g>
+<polyline points="300,179 300,223" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 232 L306 220 L294 220 Z" fill="#546e85"/>
+<g transform="translate(300 273)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">满足主线程预先接管条件？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">主 backing heap、模式和 no_reclaim</text>
+</g>
+<polyline points="300,313 300,357" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 366 L306 354 L294 354 Z" fill="#546e85"/>
+<rect x="283.0" y="327" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="345.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(819 273)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">接管游标能枚举到的废弃段</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_abandoned_reclaim_all</text>
+</g>
+<polyline points="529,273 590,273" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 273 L587 267 L587 279 Z" fill="#546e85"/>
+<rect x="548.0" y="260" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="278.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(300 407)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">处理本 heap 的通知、暂留页和所有页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">abandon 模式先对页设置 NEVER</text>
+</g>
+<polyline points="300,447 300,491" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 500 L306 488 L294 488 Z" fill="#546e85"/>
+<g transform="translate(300 541)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">预算内还可取得 arena 废弃段？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_abandoned_collect</text>
+</g>
+<polyline points="300,581 300,625" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 634 L306 622 L294 622 Z" fill="#546e85"/>
+<rect x="283.0" y="595" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="614.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(819 541)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">结束废弃段扫描</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">继续线程数据与 arena 收集</text>
+</g>
+<polyline points="529,541 590,541" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 541 L587 535 L587 547 Z" fill="#546e85"/>
+<rect x="548.0" y="528" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="547.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(300 675)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">收链并清理空页后整段为空？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">mi_segment_check_free</text>
+</g>
+<polyline points="300,715 300,759" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 768 L306 756 L294 756 Z" fill="#546e85"/>
+<rect x="283.0" y="729" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="748.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(819 675)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">接管后释放整段</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">继续扫描</text>
+</g>
+<polyline points="529,675 590,675" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 675 L587 669 L587 681 Z" fill="#546e85"/>
+<rect x="548.0" y="662" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="681.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(300 809)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">按模式尝试 purge，重新发布</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">本轮不接管仍有活块的段</text>
+</g>
+<polyline points="819,313 819,340 452,340 452,357" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M452 366 L458 354 L446 354 Z" fill="#546e85"/>
+<polyline points="71,809 34,809 34,541 62,541" fill="none" stroke="#496079" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M71 541 L59 535 L59 547 Z" fill="#496079"/>
+</svg>

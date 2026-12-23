@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="795" viewBox="0 0 1080 795" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">远程归还两块时的处理顺序</title>
+<desc id="desc">B 先发出 heap 通知，再向页级链压入第二块。A 先恢复 USE，再收链并释放通知块。</desc>
+<rect x="1" y="1" width="1078" height="793" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#204e8b" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">远程归还两块时的处理顺序</text>
+<text x="1040" y="49.3" fill="#204e8b" font-size="18" font-weight="700" text-anchor="end">FULL PAGE   /   04</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(142 137)">
+<rect x="-117" y="-36" width="234" height="72" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">线程 B</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">远程释放者</text>
+</g>
+<path d="M142 174 V699" stroke="#a8bbcd" stroke-dasharray="6 6" stroke-width="2"/>
+<g transform="translate(410 137)">
+<rect x="-117" y="-36" width="234" height="72" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">页 P</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">xthread_free</text>
+</g>
+<path d="M410 174 V699" stroke="#a8bbcd" stroke-dasharray="6 6" stroke-width="2"/>
+<g transform="translate(680 137)">
+<rect x="-117" y="-36" width="234" height="72" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">heap 延迟链</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">通知块</text>
+</g>
+<path d="M680 174 V699" stroke="#a8bbcd" stroke-dasharray="6 6" stroke-width="2"/>
+<g transform="translate(946 137)">
+<rect x="-117" y="-36" width="234" height="72" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">线程 A</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">所有者</text>
+</g>
+<path d="M946 174 V699" stroke="#a8bbcd" stroke-dasharray="6 6" stroke-width="2"/>
+<rect x="137" y="224" width="10" height="10" rx="5" fill="#664396" stroke="none" stroke-width="1.8"/>
+<polyline points="142,229 401,229" fill="none" stroke="#664396" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M410 229 L398 223 L398 235 Z" fill="#664396"/>
+<rect x="163.5" y="195" width="225.0" height="28" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="276.0" y="215.3" fill="#664396" font-size="18" font-weight="700" text-anchor="middle">释放 x，USE → FREEING</text>
+<rect x="137" y="298" width="10" height="10" rx="5" fill="#664396" stroke="none" stroke-width="1.8"/>
+<polyline points="142,303 671,303" fill="none" stroke="#664396" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M680 303 L668 297 L668 309 Z" fill="#664396"/>
+<rect x="303.5" y="269" width="215.0" height="28" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="411.0" y="289.3" fill="#664396" font-size="18" font-weight="700" text-anchor="middle">将 x 压入 heap 的延迟链</text>
+<rect x="137" y="372" width="10" height="10" rx="5" fill="#664396" stroke="none" stroke-width="1.8"/>
+<polyline points="142,377 401,377" fill="none" stroke="#664396" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M410 377 L398 371 L398 383 Z" fill="#664396"/>
+<rect x="201.0" y="343" width="150.0" height="28" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="276.0" y="363.3" fill="#664396" font-size="18" font-weight="700" text-anchor="middle">FREEING → NO</text>
+<rect x="137" y="446" width="10" height="10" rx="5" fill="#664396" stroke="none" stroke-width="1.8"/>
+<polyline points="142,451 401,451" fill="none" stroke="#664396" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M410 451 L398 445 L398 457 Z" fill="#664396"/>
+<rect x="170.5" y="417" width="211.0" height="28" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="276.0" y="437.3" fill="#664396" font-size="18" font-weight="700" text-anchor="middle">释放 y，将 y 压入页级链</text>
+<rect x="941" y="520" width="10" height="10" rx="5" fill="#096554" stroke="none" stroke-width="1.8"/>
+<polyline points="946,525 689,525" fill="none" stroke="#096554" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M680 525 L692 531 L692 519 Z" fill="#096554"/>
+<rect x="744.0" y="491" width="138.0" height="28" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="813.0" y="511.3" fill="#096554" font-size="18" font-weight="700" text-anchor="middle">摘取链，得到 x</text>
+<rect x="941" y="594" width="10" height="10" rx="5" fill="#096554" stroke="none" stroke-width="1.8"/>
+<polyline points="946,599 419,599" fill="none" stroke="#096554" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M410 599 L422 605 L422 593 Z" fill="#096554"/>
+<rect x="552.0" y="565" width="252.0" height="28" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="678.0" y="585.3" fill="#096554" font-size="18" font-weight="700" text-anchor="middle">先恢复 USE，允许下一次通知</text>
+<rect x="941" y="668" width="10" height="10" rx="5" fill="#096554" stroke="none" stroke-width="1.8"/>
+<polyline points="946,673 419,673" fill="none" stroke="#096554" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M410 673 L422 679 L422 667 Z" fill="#096554"/>
+<rect x="556.0" y="639" width="244.0" height="28" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="678.0" y="659.3" fill="#096554" font-size="18" font-weight="700" text-anchor="middle">收取 y，used 从 16 降为 15</text>
+<rect x="98" y="708" width="884" height="60" rx="12" fill="#e3f6ef" stroke="#28987d" stroke-width="1.8"/>
+<text x="540" y="745.4" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">A 按本地路径处理 x，used 从 15 降为 14，将 P 追加到原规格队尾</text>
+</svg>

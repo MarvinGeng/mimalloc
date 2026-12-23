@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="887" viewBox="0 0 1080 887" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">认领成功后怎样重建所有权</title>
+<desc id="desc">先挂新 heap，再恢复远程通知。逐页完成后重新形成新线程的空闲 span 队列，段若已空则释放。</desc>
+<rect x="1" y="1" width="1078" height="885" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#664396" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">认领成功后怎样重建所有权</text>
+<text x="1040" y="49.3" fill="#664396" font-size="18" font-weight="700" text-anchor="end">ABANDON   /   06</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(300 139)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">已取得段的独占处理权</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">写入当前线程 ID，访问数清零</text>
+</g>
+<polyline points="300,179 300,223" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 232 L306 220 L294 220 Z" fill="#546e85"/>
+<g transform="translate(300 273)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">还有未处理的 span？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">从段元数据之后开始遍历</text>
+</g>
+<polyline points="300,313 300,357" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 366 L306 354 L294 354 Z" fill="#546e85"/>
+<rect x="283.0" y="327" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="345.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(819 273)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">若 used 为 0 则释放，返回空指针</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">否则返回已接管的段</text>
+</g>
+<polyline points="529,273 590,273" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 273 L587 267 L587 279 Z" fill="#546e85"/>
+<rect x="548.0" y="260" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="278.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(300 407)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">当前 span 是在用页？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">按 slice_count 跨过整段连续切片</text>
+</g>
+<polyline points="300,447 300,491" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 500 L306 488 L294 488 Z" fill="#546e85"/>
+<rect x="283.0" y="461" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="479.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(300 541)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">废弃页数减 1，按 tag 选择目标 heap</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">先写 xheap，再将 NEVER 改回 USE</text>
+</g>
+<polyline points="300,581 300,625" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 634 L306 622 L294 622 Z" fill="#546e85"/>
+<g transform="translate(300 675)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">收取远程链后 used 为 0？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">更新本页块计数</text>
+</g>
+<polyline points="300,715 300,759" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 768 L306 756 L294 756 Z" fill="#546e85"/>
+<rect x="283.0" y="729" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="748.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(819 675)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">清理该页并合并空闲 span</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">从合并后的范围继续遍历</text>
+</g>
+<polyline points="529,675 590,675" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 675 L587 669 L587 681 Z" fill="#546e85"/>
+<rect x="548.0" y="662" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="681.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(300 809)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">按规格压入目标 heap 队首</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">必要时记录已找回合适页</text>
+</g>
+<g transform="translate(819 407)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">合并并加入新的空闲 span 队列</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">继续处理下一项</text>
+</g>
+<polyline points="529,407 590,407" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 407 L587 401 L587 413 Z" fill="#546e85"/>
+<rect x="548.0" y="394" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="412.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<polyline points="71,809 34,809 34,273 62,273" fill="none" stroke="#496079" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M71 273 L59 267 L59 279 Z" fill="#496079"/>
+</svg>

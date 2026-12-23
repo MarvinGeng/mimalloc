@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1021" viewBox="0 0 1080 1021" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">线程退出时，旧 heap 如何安全脱离</title>
+<desc id="desc">非主线程先把附加 heap 并入 backing heap。先阻止外部写入，再排空旧通知，最后区分空页和活页。</desc>
+<rect x="1" y="1" width="1078" height="1019" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#664396" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">线程退出时，旧 heap 如何安全脱离</text>
+<text x="1040" y="49.3" fill="#664396" font-size="18" font-weight="700" text-anchor="end">ABANDON   /   01</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(300 139)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">线程退出，核对 heap 与线程 ID</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_thread_done 进入线程堆清理</text>
+</g>
+<polyline points="300,179 300,223" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 232 L306 220 L294 220 Z" fill="#546e85"/>
+<g transform="translate(300 273)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">删除本线程的附加 heap</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">将队列并入 backing heap</text>
+</g>
+<polyline points="300,313 300,357" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 366 L306 354 L294 354 Z" fill="#546e85"/>
+<g transform="translate(300 407)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">当前是主 backing heap？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_thread_heap_done 的线程退出分支</text>
+</g>
+<polyline points="300,447 300,491" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 500 L306 488 L294 488 Z" fill="#546e85"/>
+<rect x="283.0" y="461" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="479.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(819 407)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">跳过这里的 abandon</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">主线程退出另有处理</text>
+</g>
+<polyline points="529,407 590,407" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 407 L587 401 L587 413 Z" fill="#546e85"/>
+<rect x="548.0" y="394" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="412.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(300 541)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">对全部页设置 NEVER</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">等待正在写入 heap 的远程释放结束</text>
+</g>
+<polyline points="300,581 300,625" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 634 L306 622 L294 622 Z" fill="#546e85"/>
+<g transform="translate(300 675)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">排空 heap 延迟链，强制扫描暂留页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">新来的远程释放只进入页级链</text>
+</g>
+<polyline points="300,715 300,759" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 768 L306 756 L294 756 Z" fill="#546e85"/>
+<g transform="translate(300 809)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">逐页收链后 used 为 0？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">遍历含 huge 和 full 的全部队列</text>
+</g>
+<polyline points="300,849 300,893" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 902 L306 890 L294 890 Z" fill="#546e85"/>
+<rect x="283.0" y="863" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="882.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(819 809)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">交还空页，继续遍历</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_page_free</text>
+</g>
+<polyline points="529,809 590,809" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 809 L587 803 L587 815 Z" fill="#546e85"/>
+<rect x="548.0" y="796" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="815.0" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(300 943)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">摘下有活块的页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">清空 xheap，保留 heap_tag</text>
+</g>
+<g transform="translate(819 943)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">累计废弃页数，继续遍历</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">_mi_segment_page_abandon</text>
+</g>
+<polyline points="529,943 590,943" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 943 L587 937 L587 949 Z" fill="#546e85"/>
+</svg>

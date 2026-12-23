@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="619" viewBox="0 0 1080 619" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title id="title">空页重新分配时何时清除倒计时</title>
+<desc id="desc">直达快路径不写 retire_expire。常规找页会清零标记。仍保留旧标记的页在下次扫描时被识别。</desc>
+<rect x="1" y="1" width="1078" height="617" rx="17" fill="white" stroke="#d4dfeb" stroke-width="2"/>
+<rect x="34" y="26" width="7" height="31" rx="3" fill="#096554" stroke="none" stroke-width="1.8"/>
+<text x="56" y="50.5" fill="#142e4c" font-size="27" font-weight="700" text-anchor="start">空页重新分配时何时清除倒计时</text>
+<text x="1040" y="49.3" fill="#096554" font-size="18" font-weight="700" text-anchor="end">RETIRE   /   03</text>
+<path d="M34 77 H1046" stroke="#dbe4ed" stroke-width="2"/>
+<g transform="translate(300 139)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">目标规格有一张暂留空页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">used 为 0，retire_expire 大于 0</text>
+</g>
+<polyline points="300,179 300,223" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 232 L306 220 L294 220 Z" fill="#546e85"/>
+<g transform="translate(300 273)">
+<path d="M-229 0 l29 -40 H200 L229 0 l-29 40 H-200 Z" fill="#fff5dd" stroke="#ad640c" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#89490a" font-size="21" font-weight="700" text-anchor="middle">直达该页且 free 非空？</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">常见于连续的小请求</text>
+</g>
+<polyline points="300,313 300,357" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 366 L306 354 L294 354 Z" fill="#546e85"/>
+<rect x="283.0" y="327" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="300" y="345.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">是</text>
+<g transform="translate(819 273)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#edf4ff" stroke="#5a86c9" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#204e8b" font-size="21" font-weight="700" text-anchor="middle">通用路径重新选中该页</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">收链或扩容，清零 retire_expire</text>
+</g>
+<polyline points="529,273 590,273" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M599 273 L587 267 L587 279 Z" fill="#546e85"/>
+<rect x="548.0" y="260" width="34" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="565" y="278.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">否</text>
+<g transform="translate(300 407)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#f2edfc" stroke="#9071c7" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#664396" font-size="21" font-weight="700" text-anchor="middle">弹出一块，used 加 1</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">旧的 retire_expire 仍可能非零</text>
+</g>
+<polyline points="300,447 300,491" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 500 L306 488 L294 488 Z" fill="#546e85"/>
+<g transform="translate(300 541)">
+<rect x="-229" y="-40" width="458" height="80" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">若扫描时仍有在用块</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">按 used 判断复用，清零旧计数</text>
+</g>
+<polyline points="819,313 819,357" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M819 366 L825 354 L813 354 Z" fill="#546e85"/>
+<g transform="translate(819 407)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#e3f6ef" stroke="#28987d" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#096554" font-size="21" font-weight="700" text-anchor="middle">完成本次分配</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">used 加 1，计数已经清零</text>
+</g>
+<g transform="translate(819 541)">
+<rect x="-219" y="-40" width="438" height="80" rx="13" fill="#f1f4f8" stroke="#889eb3" stroke-width="2"/>
+<text x="0" y="-6.7" fill="#445d79" font-size="21" font-weight="700" text-anchor="middle">最后一块再次释放</text>
+<text x="0" y="21.3" fill="#142e4c" font-size="18" font-weight="400" text-anchor="middle">重新执行 _mi_page_retire</text>
+</g>
+<polyline points="465,447 465,474 819,474 819,491" fill="none" stroke="#546e85" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M819 500 L825 488 L813 488 Z" fill="#546e85"/>
+<rect x="586.0" y="461" width="68" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="620" y="479.9" fill="#546e85" font-size="17" font-weight="700" text-anchor="middle">先清空</text>
+</svg>
